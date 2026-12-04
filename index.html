@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7f5" />
+  <title>DocuSense — Document intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="DocuSense home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h5M8 14h8M8 17h6M8 11h2"/></svg></span>
+        <span>DocuSense</span>
+      </a>
+      <div class="side-label">DOCUMENT WORKSPACE</div>
+      <button class="nav-item active" id="navWorkspace" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="11" width="7" height="10" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/></svg>Process documents</button>
+      <div class="sidebar-note"><span class="note-icon">✳</span><strong>Smart document processing</strong><p>OCR and page layout run on the API. Document classification runs privately in your browser.</p><div class="api-state"><i class="status-dot" id="apiDot"></i><span id="apiLabel">Checking processor…</span></div></div>
+      <div class="sidebar-bottom"><div class="model-label">PROCESSOR</div><div class="model-card"><span class="model-glyph">AI</span><div><strong>Split inference</strong><small>Render OCR · browser model</small></div><span class="lock">●</span></div><div class="privacy-note">Only OCR text is used for browser-based classification.</div></div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b>Document processing</b></div><div class="topbar-right"><span class="topbar-caption">OCR &nbsp;·&nbsp; Layout &nbsp;·&nbsp; Classification</span><span class="top-avatar">DS</span></div></header>
+      <div class="page-content">
+        <section class="welcome"><div><div class="eyebrow">DOCUMENT INTELLIGENCE</div><h1>Understand your documents.</h1><p>Extract readable text, preserve page layout, and automatically identify document types.</p></div><div class="welcome-mark" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M20 9h22l13 13v40H20a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5Z"/><path d="M42 9v14h13M25 35h25M25 43h25M25 51h16"/><circle cx="53" cy="51" r="12"/><path d="m49 51 3 3 5-6"/></svg></div></section>
+
+        <section class="stats" aria-label="Processing totals">
+          <article class="stat-card"><span class="stat-caption">Documents processed</span><span class="stat-value" id="statDocuments">0</span><span class="stat-foot">This session</span></article>
+          <article class="stat-card"><span class="stat-caption">Pages analyzed</span><span class="stat-value" id="statPages">0</span><span class="stat-foot">Across processed files</span></article>
+          <article class="stat-card"><span class="stat-caption">Document types found</span><span class="stat-value" id="statTypes">0</span><span class="stat-foot">Unique classifications</span></article>
+        </section>
+
+        <section class="workspace-grid">
+          <article class="panel upload-panel">
+            <div class="panel-header"><div><h2>Process documents</h2><p>Upload a PDF or image to run OCR and classification.</p></div><span class="step-badge">01 — INPUT</span></div>
+            <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Choose or drop PDF and image files">
+              <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.bmp,.webp,application/pdf,image/*" multiple hidden />
+              <div class="upload-symbol"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></div>
+              <strong>Drop documents to process</strong><span class="upload-or">or</span>
+              <button class="button button-outline" id="browseButton" type="button">Choose files</button>
+              <span class="file-hint">PDF, PNG, JPG, TIFF, BMP, WEBP · up to 25 MB each</span>
+            </div>
+            <div class="queue-heading"><strong>Selected files</strong><span id="queueCount">0 files</span></div>
+            <div class="file-queue" id="fileQueue"><div class="queue-empty">Your selected files will appear here.</div></div>
+            <div class="panel-footer"><span class="ready-label"><i class="status-dot" id="readyDot"></i><span id="readyLabel">Waiting for files</span></span><button class="button button-primary" id="processButton" type="button" disabled><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><path d="M12 22a10 10 0 1 0-10-10"/></svg><span>Process documents</span></button></div>
+            <div class="error-banner" id="errorBanner" role="alert" hidden></div>
+          </article>
+
+          <article class="panel pipeline-panel">
+            <div class="panel-header"><div><h2>Processing steps</h2><p>Every file passes through these stages.</p></div><span class="step-badge">02 — ANALYSIS</span></div>
+            <div class="pipeline">
+              <div class="pipeline-step"><div class="pipeline-icon"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-6v-2"/></svg></div><div class="pipeline-copy"><strong>OCR & page layout</strong><span>Recognize text and retain its position on the page.</span></div><span class="step-check" id="ocrStatus">○</span></div>
+              <div class="pipeline-step"><div class="pipeline-icon classify-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 4v6M17 4v6M5 13h14M5 17h8"/></svg></div><div class="pipeline-copy"><strong>Document classification</strong><span>Rank likely document types from recognized content.</span></div><span class="step-check" id="classifyStatus">○</span></div>
+            </div>
+            <div class="supported-types"><span class="supported-title">SUPPORTED DOCUMENT TYPES</span><div class="type-chips"><span>Invoice</span><span>Receipt</span><span>Contract</span><span>Form</span><span>Report</span><span>Letter</span><span>ID</span><span>Statement</span></div></div>
+            <div class="processor-info"><span class="info-icon">i</span><p>Scanned PDFs are rendered page by page for OCR. Text PDFs use their embedded text and coordinates for sharper results.</p></div>
+          </article>
+        </section>
+
+        <section class="panel results-panel" id="resultsPanel" hidden>
+          <div class="panel-header results-header"><div><h2>Processing results</h2><p id="resultsSummary">Recognized content and document type.</p></div><button class="button button-outline" id="clearResults" type="button">Clear results</button></div>
+          <div class="results-list" id="resultsList"></div>
+        </section>
+        <footer class="page-footer">DocuSense <span>·</span> Local document intelligence</footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
