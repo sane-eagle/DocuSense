@@ -36,7 +36,7 @@
 
         <section class="workspace-grid">
           <article class="panel upload-panel">
-            <div class="panel-header"><div><h2>Process documents</h2><p>Upload a PDF or image to run OCR and classification.</p></div><span class="step-badge">01 — INPUT</span></div>
+            <div class="panel-header"><div><h2>Process documents</h2><p>Upload a PDF or image to run OCR and classification.</p></div><button class="button button-primary" id="processButton" type="button" disabled><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><path d="M12 22a10 10 0 1 0-10-10"/></svg><span>Process documents</span></button></div>
             <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Choose or drop PDF and image files">
               <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.bmp,.webp,application/pdf,image/*" multiple hidden />
               <div class="upload-symbol"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></div>
@@ -46,7 +46,7 @@
             </div>
             <div class="queue-heading"><strong>Selected files</strong><span id="queueCount">0 files</span></div>
             <div class="file-queue" id="fileQueue"><div class="queue-empty">Your selected files will appear here.</div></div>
-            <div class="panel-footer"><span class="ready-label"><i class="status-dot" id="readyDot"></i><span id="readyLabel">Waiting for files</span></span><button class="button button-primary" id="processButton" type="button" disabled><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><path d="M12 22a10 10 0 1 0-10-10"/></svg><span>Process documents</span></button></div>
+            <div class="panel-footer"><span class="ready-label"><i class="status-dot" id="readyDot"></i><span id="readyLabel">Waiting for files</span></span><span class="ready-hint">Select files to enable processing</span></div>
             <div class="error-banner" id="errorBanner" role="alert" hidden></div>
           </article>
 
