@@ -225,6 +225,25 @@ async def process_document(file: UploadFile = File(...)) -> JSONResponse:
     return JSONResponse(result)
 
 
+@app.get("/api/labels")
+async def labels() -> dict[str, list[str]]:
+    return {
+        "document_types": [
+            "Invoice",
+            "Receipt",
+            "Contract Or Legal Agreement",
+            "Business Form",
+            "Business Report",
+            "Letter Or Business Correspondence",
+            "Identity Document",
+            "Bank Or Financial Statement",
+            "Purchase Order",
+            "Resume Or Curriculum Vitae",
+            "Other Document",
+        ]
+    }
+
+
 # Serve the UI from the same local app so the browser and processor share an origin.
 app.mount("/", StaticFiles(directory=ROOT, html=True), name="web")
 
