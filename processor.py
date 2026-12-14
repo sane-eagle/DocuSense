@@ -20,6 +20,7 @@ from PIL import Image, UnidentifiedImageError
 from starlette.concurrency import run_in_threadpool
 
 ROOT = Path(__file__).resolve().parent
+FRONTEND_DIR = ROOT / "frontend"
 MAX_FILE_BYTES = 25 * 1024 * 1024
 MAX_PAGES = 40
 ALLOWED_IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".webp"}
@@ -245,5 +246,5 @@ async def labels() -> dict[str, list[str]]:
 
 
 # Serve the UI from the same local app so the browser and processor share an origin.
-app.mount("/", StaticFiles(directory=ROOT, html=True), name="web")
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="web")
 

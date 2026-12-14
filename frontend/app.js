@@ -73,15 +73,26 @@
   }
 
   async function checkApi() {
-    try {
-      const response = await fetch(`${API_BASE}/api/health`, {
-        cache: "no-store",
-      });
-      if (!response.ok) throw new Error("Processor unavailable");
-      setApiStatus(true, "Processor connected");
-    } catch {
-      setApiStatus(false, "Start local processor to continue");
+    setApiStatus(false, "Preparing document processing engine…");
+    const attempts = 24;
+    for (let attempt = 0; attempt < attempts; attempt += 1) {
+      try {
+        const response = await fetch(`${API_BASE}/api/health`, {
+          cache: "no-store",
+          signal: AbortSignal.timeout(12000),
+        });
+        if (!response.ok) throw new Error("Processor is starting");
+        setApiStatus(true, "Processor connected");
+        return;
+      } catch {
+        if (attempt + 1 < attempts) {
+          setApiStatus(false, `Waking document processor… (${attempt + 1}/${attempts})`);
+          await new Promise((resolve) => setTimeout(resolve, 5000));
+        }
+      }
     }
+    setApiStatus(false, "Processor is offline — retrying soon");
+    setTimeout(checkApi, 30000);
   }
 
   async function classifyInBrowser(text) {
