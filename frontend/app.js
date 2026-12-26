@@ -10,16 +10,9 @@
     "bmp",
     "webp",
   ]);
-  const configuredApi = (
-    window.DOCUSENSE_API_URL || "https://docusense-backend-3v0j.onrender.com"
-  )
-    .trim()
-    .replace(/\/$/, "");
-  const API_BASE =
-    configuredApi ||
-    (window.location.protocol === "file:"
-      ? "http://127.0.0.1:8000"
-      : window.location.origin);
+  const configuredApi = (window.DOCUSENSE_API_URL || "").trim().replace(/\/$/, "");
+  const API_BASE = configuredApi ||
+    (window.location.protocol === "file:" ? "http://127.0.0.1:8000" : window.location.origin);
   const CLASSIFIER_ID = "Xenova/nli-deberta-v3-xsmall";
   const DOCUMENT_TYPES = [
     "invoice",
@@ -75,23 +68,29 @@
   async function checkApi() {
     setApiStatus(false, "Preparing document processing engine…");
     const attempts = 24;
+    let lastFailure = "The address may be incorrect or the service may be unreachable.";
     for (let attempt = 0; attempt < attempts; attempt += 1) {
       try {
         const response = await fetch(`${API_BASE}/api/health`, {
           cache: "no-store",
           signal: AbortSignal.timeout(12000),
         });
-        if (!response.ok) throw new Error("Processor is starting");
+        if (!response.ok) throw new Error(`Health check returned HTTP ${response.status}.`);
         setApiStatus(true, "Processor connected");
         return;
-      } catch {
+      } catch (error) {
+        lastFailure = error.name === "TimeoutError"
+          ? "The health check timed out."
+          : error.message === "Failed to fetch"
+            ? "The browser could not connect. Check the API URL and the backend's CORS settings."
+            : error.message || lastFailure;
         if (attempt + 1 < attempts) {
           setApiStatus(false, `Waking document processor… (${attempt + 1}/${attempts})`);
           await new Promise((resolve) => setTimeout(resolve, 5000));
         }
       }
     }
-    setApiStatus(false, "Processor is offline — retrying soon");
+    setApiStatus(false, `Processor is offline — ${lastFailure} Retrying soon.`);
     setTimeout(checkApi, 30000);
   }
 

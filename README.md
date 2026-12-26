@@ -25,7 +25,7 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). RapidOCR weights download o
 
 1. Deploy the repository root as a Render web service using the included `Dockerfile` (the existing backend service can remain in place).
 2. In Vercel, import this GitHub repository and set **Framework Preset: Other**, **Root Directory: `frontend`**, **Build Command: blank**, **Output Directory: `.`**, and **Install Command: blank**.
-3. Keep `frontend/config.js` pointed at the Render service URL. The browser downloads and runs the quantized classifier locally; Render handles only file OCR and layout extraction.
+3. Set `window.DOCUSENSE_API_URL` in `frontend/config.js` to the actual Render service URL (for example, `https://your-service.onrender.com`). The browser downloads and runs the quantized classifier locally; Render handles only file OCR and layout extraction. If the frontend and processor are deployed together on Render, leave this setting blank so the frontend automatically uses its current origin.
 4. After Vercel gives you the production domain, set Render's `DOCUSENSE_FRONTEND_ORIGIN` environment variable to that exact origin (for example, `https://docusense.vercel.app`), then redeploy the backend.
 
 On page load, the frontend calls `/api/health` and retries while Render wakes up. The UI shows the wake-up state and keeps processing disabled until the backend responds. This moves the Render cold-start wait to the start of the visit; it does not prevent the free backend from sleeping.
